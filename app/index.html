@@ -207,6 +207,10 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 @media(max-height:600px){.lk.fest .tasten.eng button{min-height:42px}.lk.fest .ko .ksagt,.lk.fest .ko:has(.bild):has(+.tasten) .ksagt{min-height:3.4em;line-height:1.25}.lk.fest .unten .still{min-height:42px}.lk.fest .kzeilen,.lk.fest .auf{font-size:1.4rem}.lk.fest .ko{gap:2px;padding:6px 10px}}
 @media(max-width:359px){.lk .kzeilen{font-size:1.45rem}.lk .kzeilen.mittel{font-size:1.18rem}.lk .kzeilen.klein{font-size:.98rem}.lk .kzeilen.mini{font-size:.84rem}}
 .rueck,.vk-a .vk-r{text-align:center;font-size:1.05rem;text-wrap:balance}.rueck>b:first-child,.vk-r>b:first-child{display:block;font-size:1.2rem}.rueck>.fastText:first-child::before,.vk-r>.vk-fast:first-child::before{content:"↻ "}.rueck>.gutText:first-child::before,.vk-r>.vk-gut:first-child::before{content:"✓ "}
+.farbwahl.klein{grid-template-columns:repeat(3,1fr);gap:12px}.farbwahl.klein button{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;font-size:.88rem;border-width:2px}.farbwahl.klein button[aria-pressed=true]{outline-width:2px;outline-offset:2px}.farbwahl.klein .haken{font-size:1rem;line-height:1.2}.farbwahl.klein .muster i{width:13px;height:13px}
+.tliste{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.tliste li{background:var(--karte);border-radius:12px;padding:8px 14px;font-weight:700}
+.wahl.folge{display:grid;grid-template-columns:1fr;gap:8px}.wahl.folge button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:8px 14px}.wahl.folge i{flex:none;font-style:normal;font-weight:700;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--haupt);color:var(--knopftext)}.wahl.folge span{flex:1}.wahl.folge b{display:block}.wahl.folge small{display:block;font-size:.85rem;font-weight:400;color:inherit;opacity:.8}.wahl.folge [aria-pressed=true] i{background:var(--knopftext);color:var(--haupt)}
+.lk .ruhig .ziffer{font-size:40px;font-weight:800}.lk .ruhig .blass{opacity:.35}.lk .ruhig .neuK{fill:var(--haupt)}.lk .ruhig .zahl{font-size:13px;fill:var(--leise)}.lk .ruhig .bogen{fill:none;stroke:var(--haupt);stroke-width:3;stroke-linecap:round}.lk .ruhig .spitze{fill:var(--haupt)}
 .neuDecke{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;overflow:auto}
 .neuInhalt{width:100%;max-width:400px}.neuInhalt img{display:block;height:min(190px,23vh);width:auto;margin:22px auto 0}
 .neuBlase{position:relative;background:var(--grund);border:3px solid var(--haupt);border-radius:22px;padding:16px 18px 18px}
@@ -225,6 +229,7 @@ const app=document.getElementById("app");
 let tipZeit=0;document.addEventListener("touchend",e=>{const t=Date.now();if(t-tipZeit<350&&e.changedTouches.length===1&&!e.target.closest("button,a,input,canvas,label"))e.preventDefault();tipZeit=t;},{passive:false});
 let ruhe=0;const pause=()=>{ruhe=performance.now()+350;};
 app.addEventListener("click",e=>{if(performance.now()<ruhe&&e.target.closest("button")){e.stopPropagation();e.preventDefault();}},true);
+const THEMASATZ={teiler:"Die Grundlage für Brüche",rechenregeln:"Was zuerst gerechnet wird",brueche:"Von der Torte bis zum Teilen",komma:"Am leichtesten nach den Brüchen",gleichungen:"Herausfinden, was x ist",klammern:"Am leichtesten nach den Gleichungen",potenzen:"Zum Beispiel 5² und √25"};
 const FARBEN=[["wald","Wald",["#FAF6EC","#2F5D50","#F2B441"]],["heide","Heide",["#F7F4F8","#5A3F73","#E9B949"]],["nacht","Mitternacht",["#16181D","#F2C14E","#7FC8E8"]]];
 const FIGUREN=[{id:"wolf",name:"Vektor",bild:"figuren/wolf.webp"},{id:"salamander",name:"Zack",bild:"figuren/salamander.webp"},{id:"fuechsin",name:"Prisma",bild:"figuren/fuechsin.webp"},{id:"otter",name:"Elli",bild:"figuren/otter.webp"}];
 const THEMEN=[["teiler","Teiler und Vielfache"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["komma","Kommazahlen"],["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["potenzen","Hochzahlen und Wurzeln"]];
@@ -262,7 +267,8 @@ function meldung(text,sichern){document.querySelector(".warnung")?.remove();cons
   w.querySelector(".knopf")?.addEventListener("click",()=>sichernDatei());w.querySelector(".still").addEventListener("click",()=>w.remove());document.body.appendChild(w);}
 const defekt=()=>{try{return localStorage.getItem(SCHLUESSEL+"-defekt");}catch(e){return null;}};
 const defektHTML=()=>defekt()?`<div class="hinweise" style="margin-top:14px"><p>Ein Teil deines Stands war nicht lesbar. Die alte Fassung ist noch da. Speichere sie als Datei und schreib uns, vielleicht lässt sie sich retten.</p><button class="still" data-a="defektSichern">Alte Fassung speichern</button></div>`:"";
-const begleiter=p=>{const id=p.figuren[Math.floor(Math.random()*p.figuren.length)];return FIGUREN.find(x=>x.id===id)||FIGUREN[0];};
+let zuletztF="";
+const begleiter=p=>{const L=p.figuren.filter(f=>f!==zuletztF),W=L.length?L:p.figuren,id=zuletztF=W[Math.floor(Math.random()*W.length)];return FIGUREN.find(x=>x.id===id)||FIGUREN[0];};
 const figurHTML=(p,pose)=>{const [a,b]=p.figuren;if(pose==="paar"&&a&&b&&a!==b){const n=[a,b].map(id=>FIGUREN.find(x=>x.id===id).name);return `<img class="figurEnde paar" src="figuren/paar-${[a,b].sort().join("-")}.webp" alt="${n.join(" und ")}">`;}const f=begleiter(p);return `<img class="figurEnde" src="figuren/${f.id}-${pose==="paar"?"freut":pose}.webp" alt="${f.name}">`;};
 const holeVorab=p=>{for(const id of p.figuren)for(const x of ["freut","denkt","zeigt"])new Image().src=`figuren/${id}-${x}.webp`;};
 const ich=()=>D.personen.find(p=>p.id===D.aktiv)||null;
@@ -288,7 +294,7 @@ function zeige(){
   if(!ich())return werUebt();
   farbe(ich().farbe);if(ich().nb!==NB_NR)return nbFrage(ich());menue();
 }
-const farbKnoepfe=(attr,akt)=>`<div class="farbwahl">${FARBEN.map(([id,n,m])=>`<button data-${attr}="${id}" aria-pressed="${akt===id}" style="background:${m[0]};color:${m[1]};border-color:${m[1]}"><span>${n}</span><span class="haken">${akt===id?"✓":`<span class="muster">${m.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")}</span>`}</span></button>`).join("")}</div>`;
+const farbKnoepfe=(attr,akt)=>`<div class="farbwahl${attr==="pfarbe"?" klein":""}">${FARBEN.map(([id,n,m])=>`<button data-${attr}="${id}" aria-pressed="${akt===id}" style="background:${m[0]};color:${m[1]};border-color:${m[1]}"><span>${n}</span><span class="haken">${akt===id?"✓":`<span class="muster">${m.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")}</span>`}</span></button>`).join("")}</div>`;
 const DSE=`<div class="recht-text">
 <p><b>Kurz gesagt:</b> Der Mathetrainer speichert alles nur auf deinem Gerät. Es gibt keine Anmeldung, keine Cookies, kein Tracking und keine Werbung. Die App schickt keine Daten an uns.</p>
 <h2>Wer verantwortlich ist</h2>
@@ -389,8 +395,8 @@ function einrichtung(){
   else if(E.schritt===5){h=`${zurueckK()}${punkte(4)}<h1>Wer begleitet dich?</h1><p class="leise">Such dir zwei Begleiter aus. Du kannst sie später in den Einstellungen ändern.</p>
     <div class="figuren">${FIGUREN.map(f=>`<button data-figur="${f.id}" aria-pressed="${E.figuren.includes(f.id)}"><img src="${f.bild}" alt="">${f.name}</button>`).join("")}</div>
     <button class="knopf" data-a="weiter"${E.figuren.length===2?"":" disabled"}>Weiter</button>`;}
-  else if(E.schritt===6){h=`${zurueckK()}${punkte(5)}<h1>Was möchtest du üben?</h1><p class="leise">Wähle bis zu vier Themen. Du kannst sie jederzeit ändern, dein Stand bleibt erhalten.</p>
-    <div class="wahl">${THEMEN.map(([id,n])=>`<button data-thema="${id}" aria-pressed="${E.themen.includes(id)}"${!E.themen.includes(id)&&E.themen.length>=4?" disabled":""}>${n}</button>`).join("")}</div>
+  else if(E.schritt===6){h=`${zurueckK()}${punkte(5)}<h1>Was möchtest du üben?</h1><p class="leise">Wähle bis zu vier Themen. Du kannst sie jederzeit ändern, dein Stand bleibt erhalten.</p><p><b>Die Nummern zeigen eine gute Reihenfolge.</b> Du darfst aber mit jedem Thema anfangen.</p>
+    <div class="wahl folge">${THEMEN.map(([id,n])=>`<button data-thema="${id}" aria-pressed="${E.themen.includes(id)}"${!E.themen.includes(id)&&E.themen.length>=4?" disabled":""}><i>${THEMEN.findIndex(t=>t[0]===id)+1}</i><span><b>${n}</b><small>${THEMASATZ[id]}</small></span></button>`).join("")}</div>
     <button class="knopf" data-a="fertig"${E.themen.length?"":" disabled"}>Fertig</button>${kanteHTML(OTTER_KANTE)}`;}
   app.innerHTML=h;scrollTo(0,0);
 }
@@ -422,7 +428,7 @@ function feedbackSeite(){const p=ich(),mail=(b,t)=>`mailto:${MAIL}?subject=${enc
  <p class="leise">Bei einem Fehler hilft uns ein Bildschirmfoto der Aufgabe. Bitte schreib keinen ganzen Namen, keine Schule und keine Adresse in die E-Mail. Bist du noch ein Kind, frag vorher deine Eltern.</p>`;scrollTo(0,0);}
 
 function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Einstellungen</h1>
-  <h2>Themen</h2><p class="leise">${p.themen.map(t=>(THEMEN.find(x=>x[0]===t)||[,t])[1]).join(", ")}</p><button class="still" data-a="themenAendern">Themen ändern</button>
+  <h2>Deine Themen</h2><ul class="tliste">${p.themen.map(t=>`<li>${(THEMEN.find(x=>x[0]===t)||[,t])[1]}</li>`).join("")}</ul><button class="knopf" data-a="themenAendern">Themen ändern</button>
   <h2>Farben</h2>${farbKnoepfe("pfarbe",p.farbe)}
   <h2>Begleiter</h2><div class="figuren">${FIGUREN.map(f=>`<button data-pfigur="${f.id}" aria-pressed="${p.figuren.includes(f.id)}"><img src="${f.bild}" alt="">${f.name}</button>`).join("")}</div>
   <h2>Symbol</h2>${symWahl(p.symbol||"stern")}
@@ -498,12 +504,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=270102"></script>
-<script src="kopf.js?v=270102"></script>
-<script src="ueben.js?v=270102"></script>
-<script src="lektionen.js?v=270102"></script>
-<script src="mix.js?v=270102"></script>
-<script src="neu.js?v=270102"></script>
+<script src="karte.js?v=270103"></script>
+<script src="kopf.js?v=270103"></script>
+<script src="ueben.js?v=270103"></script>
+<script src="lektionen.js?v=270103"></script>
+<script src="mix.js?v=270103"></script>
+<script src="neu.js?v=270103"></script>
 <script>zeige();</script>
 </body>
 </html>

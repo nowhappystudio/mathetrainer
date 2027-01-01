@@ -16,10 +16,10 @@ const TX={
  leerT:"Noch nichts drin.",leer:"Hier landet alles, was du in einer Lektion geschafft oder unter „Üben“ oder „Kopfrechnen“ gerechnet hast. Fang dort an, dann füllt sich der Mix.",
  zuLektionen:"Zu den Lektionen",zuUeben:"Zum Üben",zuKopf:"Zum Kopfrechnen",
  rundeT:"Gemischte Runde",rundeS:"Mit Tipps, und du siehst sofort, ob es stimmt.",
- arbeitT:"Klassenarbeit",arbeitS:"Zwei oder drei Themen, ohne Tipps. Das Ergebnis kommt am Schluss.",
- arbeitZu:"Dafür brauchst du mindestens zwei Themen, in denen du schon etwas gelernt hast.",
+ arbeitT:"Klassenarbeit",arbeitS:"Ein bis drei Themen, ohne Tipps. Das Ergebnis kommt am Schluss.",
+ arbeitZu:"Dafür brauchst du mindestens ein Thema, in dem du schon etwas gelernt hast.",
  weiterT:"Weitermachen",weiterS:(art,i,n)=>`${art}: ${i} von ${n} geschafft`,drinT:"Das ist drin",
- wieViele:"Wie viele Aufgaben?",welche:"Welche Themen?",welcheS:"Such dir zwei oder drei aus.",
+ wieViele:"Wie viele Aufgaben?",welche:"Welche Themen?",welcheS:"Such dir ein bis drei aus.",
  regeln:["Es gibt keine Tipps. Der Schmierzettel ist erlaubt.","Du siehst erst am Schluss, was richtig war.","Weißt du etwas nicht, tipp auf „Weiß ich nicht“."],
  los:"Los geht’s",neuStart:"Du hast noch eine angefangene Runde. Neu anfangen und die alte vergessen?",
  pause:"‹ Pause",von:(i,n)=>`${i} von ${n}`,tipp:"Tipp",tippVor:"Tipp:",zettel:"Schmierzettel",leeren:"Zettel leeren",zwisch:"Zwischen&shy;schritte",weissNicht:"Weiß ich nicht",weiter:"Weiter",
@@ -61,17 +61,17 @@ window.mixSeite=function(){R=null;const p=ich(),m=mix(p),L=gelernt(p),G=nachThem
  const weiter=[["runde",TX.rundeT],["arbeit",TX.arbeitT]].map(([a,n])=>{const f=flug(p,a);return f?`<button class="karte tag" data-m="weiter" data-art="${a}"><b>${TX.weiterT}</b><span>${TX.weiterS(n,f.erg.length,f.n)}</span></button>`:"";}).join("");
  app.innerHTML=`<button class="still zurueck" data-a="menue">${TX.menue}</button><h1>${TX.titel}</h1><p class="leise">${TX.satz}</p>`+(L.length?`${weiter}
  <button class="karte" data-m="rundeWahl"><b>${TX.rundeT}</b><span>${TX.rundeS}</span></button>
- <button class="karte" data-m="arbeitWahl"${G.length<2?" disabled style=\"opacity:.6\"":""}><b>${TX.arbeitT}</b><span>${G.length<2?TX.arbeitZu:TX.arbeitS}</span></button>
+ <button class="karte" data-m="arbeitWahl"${!G.length?" disabled style=\"opacity:.6\"":""}><b>${TX.arbeitT}</b><span>${!G.length?TX.arbeitZu:TX.arbeitS}</span></button>
  <h2>${TX.drinT}</h2><div class="hinweise mixdrin">${G.map(([t,x])=>`<p><b>${themaName(t)}:</b> ${x.map(nameVon).join(", ")}</p>`).join("")}</div>`
  :`<div class="meldung"><b>${TX.leerT}</b><br>${TX.leer}</div><button class="still" data-seite="lektionen">${TX.zuLektionen}</button><button class="still" data-seite="ueben">${TX.zuUeben}</button><button class="still" data-seite="kopf">${TX.zuKopf}</button>`);scrollTo(0,0);};
 function rundeWahl(){const m=mix(ich());app.innerHTML=`<button class="still zurueck" data-m="seite">${TX.mixZurueck}</button><h1>${TX.rundeT}</h1><p class="leise">${TX.rundeS}</p><h2>${TX.wieViele}</h2><div class="wahl drei">${LAENGE.map(z=>kn("mn",z,(LAENGE.includes(m.n)?m.n:10)===z,z)).join("")}</div><button class="knopf" data-m="los" data-art="runde">${TX.los}</button>`;}
 function arbeitWahl(){const p=ich(),m=mix(p),G=nachThema(gelernt(p)).map(x=>x[0]);m.themen=(Array.isArray(m.themen)?m.themen:[]).filter(t=>G.includes(t)).slice(0,3);const an=ALAENGE.includes(m.an)?m.an:20;
  app.innerHTML=`<button class="still zurueck" data-m="seite">${TX.mixZurueck}</button><h1>${TX.arbeitT}</h1><div class="hinweise"><ul>${TX.regeln.map(t=>`<li>${t}</li>`).join("")}</ul></div><h2>${TX.welche}</h2><p class="leise">${TX.welcheS}</p><div class="wahl">${G.map(t=>kn("mthema",t,m.themen.includes(t),themaName(t),!m.themen.includes(t)&&m.themen.length>2)).join("")}</div>
- <h2>${TX.wieViele}</h2><div class="wahl drei">${ALAENGE.map(z=>kn("man",z,an===z,z)).join("")}</div><button class="knopf" data-m="los" data-art="arbeit"${m.themen.length<2?" disabled":""}>${TX.los}</button>`;}
+ <h2>${TX.wieViele}</h2><div class="wahl drei">${ALAENGE.map(z=>kn("man",z,an===z,z)).join("")}</div><button class="knopf" data-m="los" data-art="arbeit"${!m.themen.length?" disabled":""}>${TX.los}</button>`;}
 
 function los(art){const p=ich(),m=mix(p),L=gelernt(p);if(!L.length)return mixSeite();if(flug(p,art)&&!confirm(TX.neuStart))return;let plan;
  if(art==="runde"){plan=plane(L,LAENGE.includes(m.n)?m.n:10,m.schwer||{});if(L.some(id=>TEIL[id]&&stufe(p,id)>2))plan[plan.length-1]="knobel";}
- else{if(m.themen.length<2)return;plan=planeArbeit(L,m.themen,ALAENGE.includes(m.an)?m.an:20);}
+ else{if(!m.themen.length)return;plan=planeArbeit(L,m.themen,ALAENGE.includes(m.an)?m.an:20);}
  R={art,n:plan.length,plan,erg:[],liste:[],satz:Math.floor(Math.random()*SAETZE.length),war:new Set()};aufgabe();}
 function weiterMit(art){const f=flug(ich(),art);if(!f)return mixSeite();R={art,n:f.n,plan:[...f.plan],erg:[...f.erg],liste:Array.isArray(f.liste)?[...f.liste]:[],satz:SAETZE[f.satz]?f.satz:0,war:new Set()};aufgabe();}
 function merke(){const m=mix(ich());m.flug={...(m.flug||{}),[R.art]:R.erg.length<R.n?{n:R.n,plan:R.plan,erg:R.erg,satz:R.satz,...(R.art==="arbeit"?{liste:R.liste}:{})}:undefined};sichere();}
