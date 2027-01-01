@@ -296,7 +296,7 @@ function iBuche(){const I=U.int;if(!I)return;const gut=U.richtig>U.vorR,nach=U.i
 function iEnde(){const I=U.int,p=ich(),n=I.n0,nach=I.plan.length-n,ohne=U.richtig-U.tipps,ts=tippSatz(U.richtig,n,U.tipps),z={};I.falsch.forEach(id=>z[id]=(z[id]||0)+1);
  const schwer=Object.keys(z).sort((a,b)=>z[b]-z[a]).slice(0,2),eins1=new Set(I.plan).size===1,rat=ohne>=n*.8&&I.art<2?`Das klappt schon gut. Probier beim nächsten Mal „${IART[I.art+1][0]}“.`:U.richtig<=n*.3&&I.art>0?`Mit „${IART[I.art-1][0]}“ geht es beim nächsten Mal leichter.`:"";
  const m=t=>t?`<p style="text-align:center">${t}</p>`:"",name=UTHEMEN[I.tid].name;
- app.innerHTML=`${figurHTML(p,U.richtig<n*.5?"denkt":"freut")}<h1 style="text-align:center">Runde geschafft!</h1>${m(`<b>${U.richtig} von ${n}</b> beim ersten Versuch richtig.`)}${nach?m(`Beim Nachüben: <b>${I.nachR} von ${nach}</b> gleich richtig.`):""}${m(ts)}${m(rat)}
+ app.innerHTML=`${figurHTML(p,U.richtig<n*.5?"denkt":U.stufe===5&&U.richtig>=n*.8?"paar":"freut")}<h1 style="text-align:center">Runde geschafft!</h1>${m(`<b>${U.richtig} von ${n}</b> beim ersten Versuch richtig.`)}${nach?m(`Beim Nachüben: <b>${I.nachR} von ${nach}</b> gleich richtig.`):""}${m(ts)}${m(rat)}
  <p class="leise" style="text-align:center">${name} · ${IART[I.art][0]}</p>${eins1?teilerHinweis(p,n-U.richtig):""}
  ${!eins1&&schwer.length?`<div class="tippkarte"><b>Das war noch schwer</b><p>${schwer.map(id=>TEIL[id].name).join(", ")}</p></div>`:""}
  <button class="knopf" data-ilos="${I.tid}">Noch eine Runde</button><button class="still" data-ithema="${I.tid}">Auswahl ändern</button><button class="still" data-a="menue">Zum Menü</button>`;
@@ -353,7 +353,7 @@ function ende(){pause();if(U.tag)return tagEnde();if(U.int)return iEnde();const 
  if(ohne>=auf&&s.stufe<5){s.stufe++;msg=`Du steigst auf Stufe ${s.stufe}!`;}else if(U.richtig<=Math.floor(U.n*.3)&&s.stufe>1){s.stufe--;msg=`Wir gehen eine Stufe zurück, auf Stufe ${s.stufe}. So wird es wieder leichter.`;}
  else if(U.richtig>=auf&&U.tipps&&s.stufe<5)msg=`Für Stufe ${s.stufe+1} brauchst du ${auf} Aufgaben ohne Tipp.`;
  sichere();const name=TEIL[U.teil].name,ts=tippSatz(U.richtig,U.n,U.tipps),von=U.von&&TEIL[U.von];
- app.innerHTML=`${figurHTML(p,U.richtig<U.n*.5?"denkt":"freut")}<h1 style="text-align:center">Runde geschafft!</h1>
+ app.innerHTML=`${figurHTML(p,U.richtig<U.n*.5?"denkt":U.stufe===5&&U.richtig>=U.n*.8?"paar":"freut")}<h1 style="text-align:center">Runde geschafft!</h1>
  <p style="text-align:center"><b>${U.richtig} von ${U.n}</b> beim ersten Versuch richtig.</p>${ts?`<p style="text-align:center">${ts}</p>`:""}${msg?`<p style="text-align:center">${msg}</p>`:""}
  <p class="leise" style="text-align:center">${name} · ${sterne(s.stufe)}</p>${teilerHinweis(p,U.n-U.richtig)}
  ${von?`<button class="knopf" data-teil="${von.id}">Zurück zu „${von.name}“</button>`:""}<button class="${von?"still":"knopf"}" data-a="uNochmal">Noch eine Runde</button><button class="still" data-a="uListe">Anderes Thema</button><button class="still" data-a="menue">Zum Menü</button>`;
