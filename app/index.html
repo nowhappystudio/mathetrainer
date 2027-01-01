@@ -206,6 +206,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .lk.fest .ko:has(+.tasten) .bild svg{max-height:min(102px,15.5vh)!important}.lk.fest .ko:has(.bild):has(+.tasten) .ksagt{min-height:3.4em}.lk.fest .ko:has(.bild):has(+.tasten) .kzeilen{font-size:1.5rem}
 @media(max-height:600px){.lk.fest .tasten.eng button{min-height:42px}.lk.fest .ko .ksagt,.lk.fest .ko:has(.bild):has(+.tasten) .ksagt{min-height:3.4em;line-height:1.25}.lk.fest .unten .still{min-height:42px}.lk.fest .kzeilen,.lk.fest .auf{font-size:1.4rem}.lk.fest .ko{gap:2px;padding:6px 10px}}
 @media(max-width:359px){.lk .kzeilen{font-size:1.45rem}.lk .kzeilen.mittel{font-size:1.18rem}.lk .kzeilen.klein{font-size:.98rem}.lk .kzeilen.mini{font-size:.84rem}}
+.rueck,.vk-a .vk-r{text-align:center;font-size:1.05rem;text-wrap:balance}.rueck>b:first-child,.vk-r>b:first-child{display:block;font-size:1.2rem}.rueck>.fastText:first-child::before,.vk-r>.vk-fast:first-child::before{content:"↻ "}.rueck>.gutText:first-child::before,.vk-r>.vk-gut:first-child::before{content:"✓ "}
 .neuDecke{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;overflow:auto}
 .neuInhalt{width:100%;max-width:400px}.neuInhalt img{display:block;height:min(190px,23vh);width:auto;margin:22px auto 0}
 .neuBlase{position:relative;background:var(--grund);border:3px solid var(--haupt);border-radius:22px;padding:16px 18px 18px}
@@ -497,12 +498,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=270101"></script>
-<script src="kopf.js?v=270101"></script>
-<script src="ueben.js?v=270101"></script>
-<script src="lektionen.js?v=270101"></script>
-<script src="mix.js?v=270101"></script>
-<script src="neu.js?v=270101"></script>
+<script src="karte.js?v=270102"></script>
+<script src="kopf.js?v=270102"></script>
+<script src="ueben.js?v=270102"></script>
+<script src="lektionen.js?v=270102"></script>
+<script src="mix.js?v=270102"></script>
+<script src="neu.js?v=270102"></script>
 <script>zeige();</script>
 </body>
 </html>
