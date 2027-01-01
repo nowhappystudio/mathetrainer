@@ -155,13 +155,13 @@ function zeig(){if(!Z)return;document.querySelectorAll("[data-vk]").forEach(b=>{
 const sag=t=>{$("#vkr").innerHTML=t;};
 const text=(a=Z.a)=>{const w=a.ant;return w.art==="zahl"?(a.gl?"x = ":"")+(w.komma?String(w.w).replace(".",",").replace("-","−"):w.w>=1e4||w.punkt?tz(w.w):String(w.w).replace("-","−"))+(a.ein?(a.ein==="°"?"":" ")+a.ein:""):w.art==="bruch"?B(w.z,w.n):w.art==="gem"?w.g+B(w.z,w.n):w.art==="term"?w.text:(()=>{let i=0;return a.formel.replace(/□/g,()=>w.w[i++]);})();};
 function miss(){const e=$("#vkr"),a=Z.a;if(Z.opt.arbeit){e.style.minHeight="1.4em";return;}const alt=e.innerHTML;e.style.minHeight="0";let m=0;const zt=a.zw&&Z.auf?" Schau auf das markierte Feld.":"";
- for(const t of [`<b>Fast!</b> ${h(a.tipp||"")}${zt}`,...Object.values(a.falle||{}).slice(0,3).map(x=>`<b>Fast!</b> ${h(x)}${zt}`),loesHTML(),...(Z.opt.zusatz?[`<b class="vk-gut vk-ri">Richtig!</b>${Z.opt.zusatz()}`]:[])]){e.innerHTML=t;m=Math.max(m,e.offsetHeight+1);}
+ for(const t of [`<b>Fast!</b> ${h(a.tipp||"")}${zt}`,...Object.values(a.falle||{}).slice(0,3).map(x=>`<b>Fast!</b> ${h(x)}${zt}`),loesHTML()]){e.innerHTML=t;m=Math.max(m,e.offsetHeight+1);}
  e.innerHTML=alt;e.style.minHeight=Math.min(m,230)+"px";}
 const loesHTML=()=>{const a=Z.a;return a.gl?loesung(h(text()),h(a.tipp)+" "+h(a.weg)):loesung(h(text()),h(a.weg));};
 const loesung=(l,weg,wort="Rechenweg",kopf="Lösung")=>`<div class="vk-l${(n=>n>22?" lang":n>12?" mittel":"")(l.replace(/<[^>]*>/g,"").length)}"><span>${kopf}:</span> ${l}</div>${weg?`<div class="vk-we">${wort?`<b>${wort}:</b> `:""}${weg}</div>`:""}`;
 const eingabe=()=>{const a=Z.a,w=a.ant,f=Z.f;return w.art==="term"?schoen(f[0]):w.art==="bruch"?h(B(f[0],f[1])):w.art==="gem"?h(f[0]+B(f[1],f[2])):w.art==="luecken"?f.join(" und "):(a.gl?h("x = "):"")+f[0]+(a.ein?" "+a.ein:"");};
 function ende(gut,offen){const a=Z.a;Z.fertig=true;Z.zA=null;if(Z.opt.arbeit)return Z.opt.ende({gut,eingabe:eingabe(),offen:!!offen});
- if(gut)sag(`<b class="vk-gut vk-ri">Richtig!</b>${Z.opt.zusatz?Z.opt.zusatz():""}`);
+ if(gut)sag(`<b class="vk-gut vk-ri">Richtig!</b>`);
  else{Z.alt=true;if(a.zw&&Z.auf){Z.zf=[...a.zw.soll];Z.weg.clear();}sag(loesHTML());}
  zeig();$("#vkt").classList.add("fertig");const o=$("#vkok");o.outerHTML=`<button class="${o.className} weiter" id="vkok" ${Z.opt.weiter||""}>Weiter</button>`;
  Z.opt.ende&&Z.opt.ende({gut,erster:gut&&Z.versuch===0,tipp:Z.tipp,unvoll:Z.unvoll});}

@@ -23,13 +23,12 @@ const TX={
  regeln:["Es gibt keine Tipps. Der Schmierzettel ist erlaubt.","Du siehst erst am Schluss, was richtig war.","Weißt du etwas nicht, tipp auf „Weiß ich nicht“."],
  los:"Los geht’s",neuStart:"Du hast noch eine angefangene Runde. Neu anfangen und die alte vergessen?",
  pause:"‹ Pause",von:(i,n)=>`${i} von ${n}`,tipp:"Tipp",tippVor:"Tipp:",zettel:"Schmierzettel",leeren:"Zettel leeren",zwisch:"Zwischen&shy;schritte",weissNicht:"Weiß ich nicht",weiter:"Weiter",
- richtig:"Richtig!",fast:"Fast!",nochmal:"Schau noch mal genau hin.",geheim:"Geheimer Satz",kopfName:"Kopfrechnen",kopfSatz:"Rechne aus.",knifflig:"Zum Schluss wird’s knifflig.",
+ richtig:"Richtig!",fast:"Fast!",nochmal:"Schau noch mal genau hin.",kopfName:"Kopfrechnen",kopfSatz:"Rechne aus.",knifflig:"Zum Schluss wird’s knifflig.",
  geschafft:"Runde geschafft!",erster:(a,n)=>`<b>${a} von ${n}</b> beim ersten Versuch richtig.`,zweiter:n=>n===1?"Eine Aufgabe hat beim zweiten Versuch geklappt.":`${n} Aufgaben haben beim zweiten Versuch geklappt.`,
  schwer:"Das war noch schwer",schwerS:"Eine kurze Runde hilft oft schon.",ueben:(t,n)=>`${t}: ${n}`,noch:"Noch eine Runde",zumMix:"Zum Mathe-Mix",zumMenue:"Zum Menü",
  fertigT:"Klassenarbeit geschafft!",ergebnis:(a,n)=>`<b>${a} von ${n}</b> richtig.`,anschauen:"Das schauen wir uns noch mal an",allesR:"Alles richtig. Stark!",richtige:n=>`Richtig gelöst (${n})`,
  deine:"Deine Antwort",keine:"keine",loesung:"Lösung",weg:"Rechenweg",nochArbeit:"Neue Klassenarbeit",gekuerzt:"Stimmt. Gekürzt sieht es so aus:",halb:"Das war schon fast fertig."
 };
-const SAETZE=["Wölfe leben meist in Rudeln","Elche können sehr gut schwimmen","Manche Salamander leuchten orange","Polarlichter leuchten oft grün","Ein Skateboard hat vier Rollen","Elchbullen werfen im Winter ihr Geweih ab","Der Mond hat kein eigenes Licht","Auch Wölfe brauchen mal Pause","Das schwedische Wort für Elch ist Älg","Ein Oktopus hat drei Herzen"];
 const {TEIL,bruchHTML,misch}=VUEBEN,app=document.getElementById("app"),$=q=>document.querySelector(q),h=VK.h;
 const LAENGE=[10,20,30],ALAENGE=[15,20,30],KOPF={plus:"Plus",minus:"Minus",mal:"Mal",geteilt:"Geteilt",kette:"Ketten + −",kette4:"Ketten + − · :"};
 const GEMISCHT={"b-alles":["b-bruchteil","b-erweitern","b-kuerzen","b-vergleichen","b-plusminus","b-mal","b-geteilt","b-gemischt"],"gemischt":["plus-minus","mal-geteilt","zwei-schritte","beide-seiten","g-brueche"],"selbst-schreiben":["plus-minus","mal-geteilt"],"klammern-mix":["ausmultiplizieren","ausklammern"],"t-mix":["t-teilbar","t-ggt","t-kgv","t-bruch"],"d-alles":["d-paare","d-bruch","d-zurueck","d-wandern","d-zehntel","d-mal","d-geteilt","d-zusammen"]};
@@ -72,20 +71,17 @@ function arbeitWahl(){const p=ich(),m=mix(p),G=nachThema(gelernt(p)).map(x=>x[0]
 function los(art){const p=ich(),m=mix(p),L=gelernt(p);if(!L.length)return mixSeite();if(flug(p,art)&&!confirm(TX.neuStart))return;let plan;
  if(art==="runde"){plan=plane(L,LAENGE.includes(m.n)?m.n:10,m.schwer||{});if(L.some(id=>TEIL[id]&&stufe(p,id)>2))plan[plan.length-1]="knobel";}
  else{if(!m.themen.length)return;plan=planeArbeit(L,m.themen,ALAENGE.includes(m.an)?m.an:20);}
- R={art,n:plan.length,plan,erg:[],liste:[],satz:Math.floor(Math.random()*SAETZE.length),war:new Set()};aufgabe();}
-function weiterMit(art){const f=flug(ich(),art);if(!f)return mixSeite();R={art,n:f.n,plan:[...f.plan],erg:[...f.erg],liste:Array.isArray(f.liste)?[...f.liste]:[],satz:SAETZE[f.satz]?f.satz:0,war:new Set()};aufgabe();}
-function merke(){const m=mix(ich());m.flug={...(m.flug||{}),[R.art]:R.erg.length<R.n?{n:R.n,plan:R.plan,erg:R.erg,satz:R.satz,...(R.art==="arbeit"?{liste:R.liste}:{})}:undefined};sichere();}
-
-function satzbild(extra=0){const t=SAETZE[R.satz],c=[...t],o=c.map((x,i)=>i).filter(i=>c[i]!==" ").sort((a,b)=>(a*37+11)%101-(b*37+11)%101),auf=new Set(o.slice(0,Math.round(o.length*(R.erg.length+extra)/R.n)));let i=-1;
- return `<div class="gsatz" role="img" aria-label="${TX.geheim}: ${auf.size<o.length?c.map((x,j)=>x===" "||auf.has(j)?x:"_").join(""):t}">${t.split(" ").map(w=>{const x=[...w].map(b=>{i++;return `<i>${auf.has(i)?b.toUpperCase():"&nbsp;"}</i>`;}).join("");i++;return `<span>${x}</span>`;}).join("")}</div>`;}
+ R={art,n:plan.length,plan,erg:[],liste:[],war:new Set()};aufgabe();}
+function weiterMit(art){const f=flug(ich(),art);if(!f)return mixSeite();R={art,n:f.n,plan:[...f.plan],erg:[...f.erg],liste:Array.isArray(f.liste)?[...f.liste]:[],war:new Set()};aufgabe();}
+function merke(){const m=mix(ich());m.flug={...(m.flug||{}),[R.art]:R.erg.length<R.n?{n:R.n,plan:R.plan,erg:R.erg,...(R.art==="arbeit"?{liste:R.liste}:{})}:undefined};sichere();}
 
 function aufgabe(){pause();const p=ich(),i=R.erg.length,id=R.plan[i],a=R.a=neu(p,id),A=R.art==="arbeit";R.id=id;R.fertig=false;R.versuch=0;R.hilfe=false;R.wahl=null;
  const oben=`<div class="rkopf"><button class="still zurueck" data-m="pause">${TX.pause}</button><span>${A?themaName(themaVon(id))+" · ":""}${TX.von(i+1,R.n)}</span></div><div class="balken"><i style="width:${100*i/R.n}%"></i></div>${id==="knobel"?`<p class="leise" style="text-align:center;margin:0 0 6px">${TX.knifflig}</p>`:""}`,
   zettel=`<div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-m="leeren">${TX.leeren}</button></div>`,hilfe=A?`<button class="still" data-m="weissNicht">${TX.weissNicht}</button>`:`<button class="still" data-m="tipp"${a.tipp?"":" disabled"}>${TX.tipp}</button>`,zk=`<button class="still" data-m="zettel">${TX.zettel}</button>`;
  if(a.wahl){VK.ende();app.innerHTML=`${oben}<div class="aufgabe"><div class="satz gross">${bruchHTML(a.frage)}</div><div id="rueck" class="rueck"${A?' style="min-height:0"':""}></div></div><div class="optionen" id="tasten">${misch([a.richtig,...a.falsch]).map(o=>`<button data-mopt="${encodeURIComponent(o)}" aria-pressed="false">${bruchHTML(o)}</button>`).join("")}</div>${A?`<button class="knopf" data-m="abgeben" disabled>${TX.weiter}</button>`:""}<div class="unten">${hilfe}${zk}</div>${zettel}`;
-  if(!A){const e=$("#rueck");let m=0;e.style.minHeight="0";for(const t of [`<b>${TX.fast}</b> ${bruchHTML(a.tipp||a.warum||TX.nochmal)}`,`<b class="gutText vk-ri">${TX.richtig}</b>${satzbild(1)}`,VK.loesung(bruchHTML(a.richtig),bruchHTML(a.weg||a.warum||""),"")]){e.innerHTML=t;m=Math.max(m,e.offsetHeight+4);}e.innerHTML="";e.style.minHeight=m+"px";}}
+  if(!A){const e=$("#rueck");let m=0;e.style.minHeight="0";for(const t of [`<b>${TX.fast}</b> ${bruchHTML(a.tipp||a.warum||TX.nochmal)}`,`<b class="gutText vk-ri">${TX.richtig}</b>`,VK.loesung(bruchHTML(a.richtig),bruchHTML(a.weg||a.warum||""),"")]){e.innerHTML=t;m=Math.max(m,e.offsetHeight+4);}e.innerHTML="";e.style.minHeight=m+"px";}}
  else{const art=a.gl?"gleichung":"rechnen",an=p.stand.zwischen&&p.stand.zwischen[art];
-  const k=VK.karte(a,{zwAn:an,arbeit:A,zusatz:A?null:()=>satzbild(1),weiter:'data-m="naechste"',ende:e=>{if(A)return notiere(e.gut,e.eingabe,e.offen);pause();R.fertig=true;buche(e.gut?e.erster?e.tipp?1:0:2:3);}});
+  const k=VK.karte(a,{zwAn:an,arbeit:A,weiter:'data-m="naechste"',ende:e=>{if(A)return notiere(e.gut,e.eingabe,e.offen);pause();R.fertig=true;buche(e.gut?e.erster?e.tipp?1:0:2:3);}});
   app.innerHTML=`${oben}${k}${VK.tasten()}<div class="unten${a.zw?" drei":""}">${hilfe}${a.zw?`<button class="still" data-m="zw" aria-pressed="${!!an}">${TX.zwisch}</button>`:""}${zk}</div>${zettel}`;VK.zeig();}
  scrollTo(0,0);window.zettelAn&&zettelAn();}
 function buche(e){R.erg.push(e);const m=mix(ich()),s=m.schwer||(m.schwer={});if(R.id!=="knobel"){if(e===3)s[R.id]=Math.min(3,(s[R.id]||0)+1);else if(e===0&&s[R.id]){if(--s[R.id]<1)delete s[R.id];}}merke();}
@@ -97,14 +93,14 @@ function notiere(gut,eingabe,offen){const a=R.a,f=a.wahl?bruchHTML(a.frage):[a.s
 function waehle(b){const a=R.a,o=decodeURIComponent(b.dataset.mopt),rb=$("#rueck");if(R.fertig)return;
  if(R.art==="arbeit"){R.wahl=o;document.querySelectorAll("[data-mopt]").forEach(x=>{x.classList.toggle("gutOpt",x===b);x.setAttribute("aria-pressed",x===b);});$('[data-m="abgeben"]').disabled=false;return;}
  const fertig=e=>{pause();R.fertig=true;buche(e);$("#tasten").classList.add("fertig");$(".unten").innerHTML=`<button class="knopf" data-m="naechste" style="grid-column:1/3;margin:0">${TX.weiter}</button>`;};
- if(o===a.richtig){b.classList.add("gutOpt");rb.innerHTML=`<b class="gutText vk-ri">${TX.richtig}</b>${satzbild(1)}`;return fertig(R.versuch?2:R.hilfe?1:0);}
+ if(o===a.richtig){b.classList.add("gutOpt");rb.innerHTML=`<b class="gutText vk-ri">${TX.richtig}</b>`;return fertig(R.versuch?2:R.hilfe?1:0);}
  b.disabled=true;b.classList.add("falschOpt");R.versuch++;if(R.versuch===1){rb.innerHTML=`<b class="fastText">${TX.fast}</b> ${bruchHTML(a.tipp||a.warum||TX.nochmal)}`;return;}
  document.querySelectorAll("[data-mopt]").forEach(x=>{if(decodeURIComponent(x.dataset.mopt)===a.richtig)x.classList.add("gutOpt");});rb.innerHTML=VK.loesung(bruchHTML(a.richtig),bruchHTML(a.weg||a.warum||""),"");fertig(3);}
 
 const figur=pose=>figurHTML(ich(),pose),mitte=t=>`<p style="text-align:center">${t}</p>`;
 function ende(){pause();VK.ende();const p=ich(),m=mix(p),z=e=>R.erg.filter(x=>x===e).length,schwer={};R.erg.forEach((e,i)=>{const id=R.plan[i];if(e===3&&TEIL[id])schwer[id]=(schwer[id]||0)+1;});m.runden=(m.runden||0)+1;sichere();
  const S=Object.keys(schwer).sort((a,b)=>schwer[b]-schwer[a]).slice(0,2),ts=tippSatz(z(0)+z(1),R.n,z(1));
- app.innerHTML=`${figur(z(0)+z(1)<R.n*.5?"denkt":"freut")}<h1 style="text-align:center">${TX.geschafft}</h1>${satzbild()}${mitte(TX.erster(z(0)+z(1),R.n))}${z(2)?mitte(TX.zweiter(z(2))):""}${ts?mitte(ts):""}
+ app.innerHTML=`${figur(z(0)+z(1)<R.n*.5?"denkt":"freut")}<h1 style="text-align:center">${TX.geschafft}</h1>${mitte(TX.erster(z(0)+z(1),R.n))}${z(2)?mitte(TX.zweiter(z(2))):""}${ts?mitte(ts):""}
  ${S.length?`<div class="tippkarte"><b>${TX.schwer}</b><p>${TX.schwerS}</p>${S.map(id=>`<button class="still" data-teil="${id}">${TX.ueben(themaName(themaVon(id)),nameVon(id))}</button>`).join("")}</div>`:""}
  <button class="knopf" data-m="los" data-art="runde">${TX.noch}</button><button class="still" data-m="seite">${TX.zumMix}</button><button class="still" data-a="menue">${TX.zumMenue}</button>`;R=null;scrollTo(0,0);}
 function ergebnis(){pause();VK.ende();const p=ich(),m=mix(p),L=R.liste,gut=L.filter(x=>x.g).length;m.arbeiten=(m.arbeiten||0)+1;sichere();
@@ -133,8 +129,7 @@ document.addEventListener("keydown",e=>{if(!R||!R.a||!$("#tasten")&&!$("#vkt"))r
  if(e.key==="Enter"&&(e.repeat||performance.now()<ruhe)){e.preventDefault();return;}
  if(R.fertig){if(e.key==="Enter"){e.preventDefault();naechste();}return;}
  if(!R.a.wahl)VK.key(e);});
-const st=document.createElement("style");st.textContent=`.gsatz{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 10px;margin:8px auto 2px;max-width:440px}.gsatz span{display:flex;gap:2px}.gsatz i{font-style:normal;font-weight:700;font-size:.78rem;width:1.35em;height:1.5em;line-height:1.5em;text-align:center;background:var(--feld);border-radius:4px;color:var(--haupt)}
-.mixdrin p{margin:8px 0}.aThema{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0}.aThema .balken{grid-column:1/-1;background:var(--grund)}
+const st=document.createElement("style");st.textContent=`.mixdrin p{margin:8px 0}.aThema{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0}.aThema .balken{grid-column:1/-1;background:var(--grund)}
 .aListe{list-style:none;margin:0;padding:0}.aListe li{background:var(--karte);border-radius:16px;padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}.aListe .aL{color:var(--haupt)}.aListe li>div{margin:4px 0}.aListe svg{max-width:100%}
 .aRichtig summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--haupt)}`;document.head.appendChild(st);
 })();

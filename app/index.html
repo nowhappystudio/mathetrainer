@@ -137,7 +137,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .zwisch[hidden]{display:none}.aufgabe.mitZw .satz{display:none}.aufgabe.mitZw .rueck{min-height:3.6em}.zwisch .brIn{gap:2px}.zwisch .brIn i{width:58px;height:3px}.zwisch .feld{min-width:52px;min-height:34px;font-size:1.05rem;border-width:2px}
 #zettel canvas{display:block;width:100%;height:250px;margin-top:10px;border-radius:14px;background:var(--feld);border:2px dashed var(--linie);touch-action:none}
 .meldung.gut{border-left-color:var(--haupt)}
-.mailKnopf{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;text-decoration:none}.figurEnde{display:block;height:190px;width:auto;margin:10px auto 0}.figurEnde.paar{height:auto;max-height:230px;max-width:100%}
+.mailKnopf{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;text-decoration:none}.figurEnde{display:block;height:190px;width:auto;margin:10px auto 0}.figurEnde.quer{height:150px;max-width:100%;object-fit:contain}.figurEnde.paar{height:auto;max-height:230px;max-width:100%}
 .wahl.vier button{flex:1 1 20%}.wahl.drei button{flex:1 1 28%}
 .zweier{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .zweier .karte{margin:0;text-align:center}
@@ -270,8 +270,10 @@ const defekt=()=>{try{return localStorage.getItem(SCHLUESSEL+"-defekt");}catch(e
 const defektHTML=()=>defekt()?`<div class="hinweise" style="margin-top:14px"><p>Ein Teil deines Stands war nicht lesbar. Die alte Fassung ist noch da. Speichere sie als Datei und schreib uns, vielleicht lässt sie sich retten.</p><button class="still" data-a="defektSichern">Alte Fassung speichern</button></div>`:"";
 let zuletztF="";
 const begleiter=p=>{const L=p.figuren.filter(f=>f!==zuletztF),W=L.length?L:p.figuren,id=zuletztF=W[Math.floor(Math.random()*W.length)];return FIGUREN.find(x=>x.id===id)||FIGUREN[0];};
-const figurHTML=(p,pose)=>{const [a,b]=p.figuren;if(pose==="paar"&&a&&b&&a!==b){const n=[a,b].map(id=>FIGUREN.find(x=>x.id===id).name);return `<img class="figurEnde paar" src="figuren/paar-${[a,b].sort().join("-")}.webp" alt="${n.join(" und ")}">`;}const f=begleiter(p);return `<img class="figurEnde" src="figuren/${f.id}-${pose==="paar"?"freut":pose}.webp" alt="${f.name}">`;};
-const holeVorab=p=>{for(const id of p.figuren)for(const x of ["freut","denkt","zeigt"])new Image().src=`figuren/${id}-${x}.webp`;};
+const JUBEL=["freut","freut2","freut3","freut4"],QUER=["salamander-freut3","otter-freut2","otter-freut3"],zuletztJ={};
+const jubel=id=>{const L=JUBEL.filter(x=>x!==zuletztJ[id]);return zuletztJ[id]=L[Math.floor(Math.random()*L.length)];};
+const figurHTML=(p,pose)=>{const [a,b]=p.figuren;if(pose==="paar"&&a&&b&&a!==b){const n=[a,b].map(id=>FIGUREN.find(x=>x.id===id).name);return `<img class="figurEnde paar" src="figuren/paar-${[a,b].sort().join("-")}.webp" alt="${n.join(" und ")}">`;}const f=begleiter(p),n=`${f.id}-${pose==="paar"||pose==="freut"?jubel(f.id):pose}`;return `<img class="figurEnde${QUER.includes(n)?" quer":""}" src="figuren/${n}.webp" alt="${f.name}">`;};
+const holeVorab=p=>{for(const id of p.figuren)for(const x of [...JUBEL,"denkt","zeigt"])new Image().src=`figuren/${id}-${x}.webp`;};
 const ich=()=>D.personen.find(p=>p.id===D.aktiv)||null;
 function farbe(f){document.documentElement.dataset.farbe=f||"nacht";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--grund").trim();}
 
@@ -505,12 +507,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=270106"></script>
-<script src="kopf.js?v=270106"></script>
-<script src="ueben.js?v=270106"></script>
-<script src="lektionen.js?v=270106"></script>
-<script src="mix.js?v=270106"></script>
-<script src="neu.js?v=270106"></script>
+<script src="karte.js?v=270107"></script>
+<script src="kopf.js?v=270107"></script>
+<script src="ueben.js?v=270107"></script>
+<script src="lektionen.js?v=270107"></script>
+<script src="mix.js?v=270107"></script>
+<script src="neu.js?v=270107"></script>
 <script>zeige();</script>
 </body>
 </html>
