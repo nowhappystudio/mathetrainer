@@ -92,7 +92,7 @@ const tGgt=n=>{const [g,a,c]=zweiMitGgt(n);return N("t-ggt","Wie heißt der grö
 const viel=(a,k)=>{const L=[];for(let v=a;v<=k&&L.length<12;v+=a)L.push(v);return L.join(", ");},kgvFalle=(k,a,c)=>{const o={};for(let i=2;i<=8;i++)o[k*i]=`Stimmt, ${k*i} passt für beide. Es gibt aber eine kleinere Zahl.`;return o;};
 const zweiMitKgv=n=>{const m=[6,8,10,12,15][n-1],K=[24,40,60,72,90][n-1];let a,c,k;do{a=r(2,m);c=r(2,m);k=kgv(a,c);}while(a===c||k>K||n>1&&(a%c===0||c%a===0)||n>2&&ggt(a,c)<2);return [k,a,c];};
 const tKgv=n=>{const [k,a,c]=zweiMitKgv(n);return N("t-kgv","Wie heißt das kleinste gemeinsame Vielfache (kgV)?",`${a} und ${c}`,zahl(k),`${a}er-Reihe: ${viel(a,k)}. ${c}er-Reihe: ${viel(c,k)}.`,`Geh die ${Math.max(a,c)}er-Reihe durch: Welche Zahl ist zuerst auch durch ${Math.min(a,c)} teilbar?`,{falle:kgvFalle(k,a,c)});};
-const tBruch=n=>{if(Math.random()<.5){let g,a,c;do{[g,a,c]=zweiMitGgt(n);}while(a===c);if(a>c)[a,c]=[c,a];return N("t-ggt","Durch welche Zahl kürzt du am besten?",B(a,c),zahl(g),`${a} : ${g} = ${a/g} und ${c} : ${g} = ${c/g}, also ${B(a/g,c/g)}`,`Welche ist die größte Zahl, die oben und unten passt?`,{falle:ggtFalle(g,a,c),ggt:true});}
+const tBruch=n=>{if(Math.random()<.5){let g,a,c;do{[g,a,c]=zweiMitGgt(n);}while(a===c);if(a>c)[a,c]=[c,a];return N("t-ggt","Durch welche Zahl kürzt du am besten?",B(a,c),zahl(g),`${a} : ${g} = ${a/g} und ${c} : ${g} = ${c/g}, also ${B(a/g,c/g)}`,`Welche ist die größte Zahl, die in Zähler und Nenner passt?`,{falle:ggtFalle(g,a,c),ggt:true});}
  const [k,a,c]=zweiMitKgv(n);return N("t-kgv","Welcher Nenner passt für beide? Such den kleinsten.",`${B(1,a)} + ${B(1,c)}`,zahl(k),`${k} ist die kleinste Zahl aus der ${a}er-Reihe und der ${c}er-Reihe`,`Geh die ${Math.max(a,c)}er-Reihe durch: Welche Zahl ist zuerst auch durch ${Math.min(a,c)} teilbar?`,{falle:kgvFalle(k,a,c)});};
 const f5=f=>[1,2,3,4,5].map(n=>()=>f(n));
 const TEILER=[["t-teilbar","Teilbarkeit",f5(teilbar)],["t-ggt","Größter gemeinsamer Teiler",f5(tGgt)],["t-kgv","Kleinstes gemeinsames Vielfaches",f5(tKgv)],["t-bruch","Für Brüche gebrauchen",f5(tBruch)],["t-mix","Alles gemischt",f5(n=>eins([teilbar,tGgt,tKgv,tBruch])(n))]];
@@ -179,7 +179,7 @@ function pruefe(){const a=Z.a,w=a.ant,leer=Z.f.findIndex(x=>x===""||x==="−");i
  const f=Z.f.map(x=>Number(x.replace(",",".").replace("−","-")));
  if(w.art==="luecken"){return f.every((x,i)=>x===w.w[i])?ende(true):falsch(f.length===1&&a.falle[f[0]]);}
  if(w.art==="zahl"){if(nah(f[0],w.w))return ende(true);if(a.ggt&&a.falle[f[0]])Z.unvoll++;return falsch(a.falle&&a.falle[f[0]]);}
- const [z,n]=f.slice(-2),g=w.art==="gem"?f[0]:0;if(!n){Z.f[Z.f.length-1]="";Z.akt=Z.f.length-1;zeig();return sag("Unten darf keine 0 stehen.");}
+ const [z,n]=f.slice(-2),g=w.art==="gem"?f[0]:0;if(!n){Z.f[Z.f.length-1]="";Z.akt=Z.f.length-1;zeig();return sag("Der Nenner darf nicht 0 sein.");}
  if(z===w.z&&n===w.n&&g===(w.g||0))return ende(true);
  if(nah(g+z/n,w.w))return weiterSo(h((w.art==="gem"?g||"":"")+B(z,n)),w.art==="gem"&&z>=n?"Im Bruch steckt noch ein Ganzes. Zähl es vorne dazu.":"Kürze, so weit es geht.");
  return falsch();}

@@ -211,6 +211,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .tliste{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.tliste li{background:var(--karte);border-radius:12px;padding:8px 14px;font-weight:700}
 .wahl.folge{display:grid;grid-template-columns:1fr;gap:8px}.wahl.folge button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:8px 14px}.wahl.folge i{flex:none;font-style:normal;font-weight:700;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--haupt);color:var(--knopftext)}.wahl.folge span{flex:1}.wahl.folge b{display:block}.wahl.folge small{display:block;font-size:.85rem;font-weight:400;color:inherit;opacity:.8}.wahl.folge [aria-pressed=true] i{background:var(--knopftext);color:var(--haupt)}
 .lk .ruhig .ziffer{font-size:40px;font-weight:800}.lk .ruhig .blass{opacity:.35}.lk .ruhig .neuK{fill:var(--haupt)}.lk .ruhig .zahl{font-size:13px;fill:var(--leise)}.lk .ruhig .bogen{fill:none;stroke:var(--haupt);stroke-width:3;stroke-linecap:round}.lk .ruhig .spitze{fill:var(--haupt)}
+.lk{--voll2:var(--akzent)}[data-farbe=nacht] .lk{--voll2:#F2C14E}.lk .ruhig .zwei{fill:var(--voll2)}.lk .ruhig .rand{stroke:var(--karte);stroke-width:3;stroke-linejoin:round}.lk .ruhig .rahmen{fill:none;stroke:var(--voll);stroke-width:3}.lk .ruhig .rahmen.leer{stroke:var(--leer)}.lk .ruhig circle.aus{fill:color-mix(in srgb,var(--text) 26%,var(--karte))}.lk .ruhig .naht{stroke:var(--haupt);stroke-width:2.5;stroke-dasharray:3 3}.lk .ruhig .weg7{fill:none;stroke:var(--voll);stroke-width:2.5;stroke-dasharray:5 4}.lk .ruhig .strich{stroke:var(--text);stroke-width:4}.lk .ruhig .gross{font-size:46px}.lk .ruhig .links text{text-anchor:start;font-size:19px}.lk .ruhig .links .mini{font-size:13px;font-weight:600}.lk .ruhig .zZahl{fill:var(--haupt)}.lk .ruhig .nZahl{fill:var(--fast)}[data-farbe=nacht] .lk .ruhig .nZahl{fill:#8FC4DB}
 .neuDecke{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;overflow:auto}
 .neuInhalt{width:100%;max-width:400px}.neuInhalt img{display:block;height:min(190px,23vh);width:auto;margin:22px auto 0}
 .neuBlase{position:relative;background:var(--grund);border:3px solid var(--haupt);border-radius:22px;padding:16px 18px 18px}
@@ -504,12 +505,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=270105"></script>
-<script src="kopf.js?v=270105"></script>
-<script src="ueben.js?v=270105"></script>
-<script src="lektionen.js?v=270105"></script>
-<script src="mix.js?v=270105"></script>
-<script src="neu.js?v=270105"></script>
+<script src="karte.js?v=270106"></script>
+<script src="kopf.js?v=270106"></script>
+<script src="ueben.js?v=270106"></script>
+<script src="lektionen.js?v=270106"></script>
+<script src="mix.js?v=270106"></script>
+<script src="neu.js?v=270106"></script>
 <script>zeige();</script>
 </body>
 </html>
