@@ -200,6 +200,11 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .lk .klz button{height:48px;border:3px solid var(--linie);border-radius:12px;background:var(--feld);font:inherit;color:var(--text)}.lk .klz button.von{border-color:var(--haupt);box-shadow:0 0 0 3px var(--ring)}.lk .pf0,.lk .klz button.pf0{color:var(--haupt)}.lk .pf1,.lk .klz button.pf1{color:var(--fast)}[data-farbe=nacht] .lk .pf1,[data-farbe=nacht] .lk .klz button.pf1{color:var(--akzent)}.lk .klr{text-align:center;font-size:1.6rem;font-weight:800;line-height:1.3;padding-top:8px;white-space:nowrap}
 .lk .kl path.bo{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:1}.lk .kl .neu path.bo{animation:lkzieh .7s ease-out}.lk .kl .neu.spaet path.bo{animation:lkzieh .7s .9s ease-out backwards}@keyframes lkzieh{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.lk .kl .neu path.bo,.lk .kl .neu.spaet path.bo{animation:none}}
 .lk .ende{text-align:center;display:grid;gap:10px;padding:10px 0 30px}.lk .ende h2{font-size:1.7rem;margin:4px 0}.lk .ende .reihe{justify-content:center;gap:4px}.lk .ende .reihe svg{flex:0 1 30px;width:auto;max-width:none}.lk .ende .knopf,.lk .ende .still{margin:0}
+.lk{--voll:color-mix(in srgb,var(--haupt) 65%,var(--karte));--leer:color-mix(in srgb,var(--text) 11%,var(--karte))}[data-farbe=nacht] .lk{--voll:#5E9DB8}.lk .ruhig .an{fill:var(--voll)}.lk .ruhig .aus{fill:var(--leer)}.lk .ruhig .fuge{stroke:var(--karte);stroke-width:1.5}.lk .ruhig text{font-size:16px}
+#app:has(.fest){padding-bottom:16px}.lk.fest{--rand:calc(max(18px,env(safe-area-inset-top)) + 16px);display:flex;flex-direction:column;min-height:min(calc(100vh - var(--rand)),740px);min-height:min(calc(100dvh - var(--rand)),740px)}.lk.fest .ko{flex:1;justify-content:center;gap:6px}.lk.fest .ko .ksagt{margin:0;min-height:5em;align-content:center;gap:3px}.lk.fest .kzeilen{padding:2px 0}.lk.fest .frage{margin:0;padding:0}.lk.fest .weg{visibility:hidden}.lk.fest .bruch .kluecke{padding-top:0;padding-bottom:0;line-height:1.1;margin:2px 0;border-width:2px}.lk.fest .wahl.drei button{font-size:1.35rem}
+.lk .auf{display:flex;align-items:center;justify-content:center;gap:.35em;font-size:1.8rem;font-weight:800;padding-bottom:8px;border-bottom:2px solid var(--linie)}.lk .auf em{font-style:normal;color:var(--haupt)}.lk .wahl.drei{grid-template-columns:repeat(3,1fr)}.lk.fest .wahl.lang{gap:7px}.lk.fest .wahl.lang button{min-height:50px}.lk .tasten.vier .ok{grid-column:span 4}
+.lk.fest .ko:has(+.tasten) .bild svg{max-height:min(102px,15.5vh)!important}.lk.fest .ko:has(.bild):has(+.tasten) .ksagt{min-height:3.4em}.lk.fest .ko:has(.bild):has(+.tasten) .kzeilen{font-size:1.5rem}
+@media(max-height:600px){.lk.fest .tasten.eng button{min-height:42px}.lk.fest .ko .ksagt,.lk.fest .ko:has(.bild):has(+.tasten) .ksagt{min-height:3.4em;line-height:1.25}.lk.fest .unten .still{min-height:42px}.lk.fest .kzeilen,.lk.fest .auf{font-size:1.4rem}.lk.fest .ko{gap:2px;padding:6px 10px}}
 @media(max-width:359px){.lk .kzeilen{font-size:1.45rem}.lk .kzeilen.mittel{font-size:1.18rem}.lk .kzeilen.klein{font-size:.98rem}.lk .kzeilen.mini{font-size:.84rem}}
 .neuDecke{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;overflow:auto}
 .neuInhalt{width:100%;max-width:400px}.neuInhalt img{display:block;height:min(190px,23vh);width:auto;margin:22px auto 0}
@@ -235,7 +240,8 @@ function gueltig(x,datei){const ob=o=>!!o&&typeof o==="object"&&!Array.isArray(o
     const stand=ob(p.stand)?{...p.stand}:{},k=stand.kopf;
     if(k!==undefined&&!(ob(k)&&ob(k.auswahl)&&Array.isArray(k.auswahl.arten)&&k.auswahl.arten.every(a=>["plus","minus","mal","geteilt","kette","kette4"].includes(a))&&[10,100,1000,5000].includes(k.auswahl.bis)&&[10,20,30].includes(k.auswahl.n)&&ob(k.arten)))delete stand.kopf;
     if(ob(stand.ueben))stand.ueben=Object.fromEntries(Object.entries(stand.ueben).filter(([,s])=>ob(s)).map(([id,s])=>[id,{...s,stufe:Math.min(5,Math.max(1,Math.round(Number(s.stufe))||1)),runden:Number(s.runden)||0,geloest:Number(s.geloest)||0}]));else delete stand.ueben;
-    if(ob(stand.kurse))stand.kurse=Object.fromEntries(Object.entries(stand.kurse).filter(([id,s])=>/^kurs-[a-z]+$/.test(id)&&ob(s)).map(([id,s])=>[id,{frei:Math.min(20,Math.max(1,Math.round(Number(s.frei))||1)),ok:ob(s.ok)?Object.fromEntries(Object.entries(s.ok).filter(([n,v])=>/^\d{1,2}$/.test(n)&&v).map(([n])=>[n,1])):{}}]));else delete stand.kurse;
+    if(ob(stand.kurse))stand.kurse=Object.fromEntries(Object.entries(stand.kurse).filter(([id,s])=>/^kurs-[a-z]+$/.test(id)&&ob(s)).map(([id,s])=>[id,{frei:Math.min(20,Math.max(1,Math.round(Number(s.frei))||1)),ok:ob(s.ok)?Object.fromEntries(Object.entries(s.ok).filter(([n,v])=>/^\d{1,2}$/.test(n)&&v).map(([n])=>[n,1])):{},...(s.v?{v:2}:{})}]));else delete stand.kurse;
+    {const k=stand.kurse&&stand.kurse["kurs-komma"];if(k&&!k.v){k.ok=Object.fromEntries(Object.keys(k.ok).map(n=>[+n>7?+n+2:n,1]));if(k.frei>8)k.frei+=2;k.v=2;}}
     if(stand.mix!==undefined){const m=stand.mix;if(!ob(m))delete stand.mix;else stand.mix={runden:Number(m.runden)||0,arbeiten:Number(m.arbeiten)||0,n:Number(m.n)||10,an:Number(m.an)||20,themen:Array.isArray(m.themen)?m.themen.filter(t=>typeof t==="string"):[],schwer:ob(m.schwer)?Object.fromEntries(Object.entries(m.schwer).filter(([,v])=>v>0).map(([k,v])=>[k,Math.min(3,Number(v))])):{},...(!datei&&ob(m.flug)?{flug:m.flug}:{})};}
     if(datei||stand.tag&&!(ob(stand.tag)&&ob(stand.tag.a)&&typeof stand.tag.teil==="string"))delete stand.tag;
     P.push({...p,name:p.name.trim().slice(0,20),themen,figuren,farbe:FARBEN.some(f=>f[0]===p.farbe)?p.farbe:"nacht",symbol:SYMBOLE.some(y=>y[0]===p.symbol)?p.symbol:"stern",stand});}
@@ -491,12 +497,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=261244"></script>
-<script src="kopf.js?v=261244"></script>
-<script src="ueben.js?v=261244"></script>
-<script src="lektionen.js?v=261244"></script>
-<script src="mix.js?v=261244"></script>
-<script src="neu.js?v=261244"></script>
+<script src="karte.js?v=270101"></script>
+<script src="kopf.js?v=270101"></script>
+<script src="ueben.js?v=270101"></script>
+<script src="lektionen.js?v=270101"></script>
+<script src="mix.js?v=270101"></script>
+<script src="neu.js?v=270101"></script>
 <script>zeige();</script>
 </body>
 </html>
