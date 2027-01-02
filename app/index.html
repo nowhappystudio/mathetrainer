@@ -176,7 +176,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .sicher{text-align:center;padding-top:8vh}
 .meldung{background:var(--karte);border-left:5px solid var(--hinweis);border-radius:12px;padding:10px 14px;margin:12px 0}
 .lk{--tanne:var(--haupt);--weiss:var(--feld);--orange:var(--hinweis);--x:var(--fast);--honig:var(--akzent);--sternrand:var(--stern);--gold:var(--fast);--ring:color-mix(in srgb,var(--haupt) 28%,transparent);--zart:color-mix(in srgb,var(--hinweis) 16%,var(--grund));--flaeche:var(--karte)}
-.lk button{font-family:inherit;color:inherit;cursor:pointer}.lk .titel h1{margin:4px 0}.lk .titel p{color:var(--leise)}.lk h2{margin:20px 0 8px}
+.lk button{font-family:inherit;color:inherit;cursor:pointer}.lk .titel h1{margin:4px 0}.lk .titel p{color:var(--leise)}.lk .titel .kprobe{color:var(--text);margin:12px 0 0}.lk h2{margin:20px 0 8px}
 .lk .themen{display:grid;gap:10px;margin:10px 0 14px}.lk .thema{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;width:100%;min-height:72px;text-align:left;background:var(--flaeche);border:2px solid transparent;border-radius:18px;padding:12px 16px;font:inherit;color:var(--text)}
 .lk .thema b{font-size:1.1rem;overflow-wrap:anywhere}.lk .thema .bsp{color:var(--haupt);font-weight:700;white-space:nowrap}.lk .thema .stufe{grid-column:1/-1;color:var(--leise);font-size:.92rem;letter-spacing:0;line-height:1.35}
 .lk .klist .thema{grid-template-columns:1fr}.lk .knr{font-style:normal;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--haupt);color:var(--knopftext);margin-right:.5em;font-size:.9em}
@@ -507,12 +507,12 @@ app.addEventListener("change",e=>{if(e.target.id==="nbJa"){if(E)E.nb=e.target.ch
     if(D.personen.length&&!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=270109"></script>
-<script src="kopf.js?v=270109"></script>
-<script src="ueben.js?v=270109"></script>
-<script src="lektionen.js?v=270109"></script>
-<script src="mix.js?v=270109"></script>
-<script src="neu.js?v=270109"></script>
+<script src="karte.js?v=270110"></script>
+<script src="kopf.js?v=270110"></script>
+<script src="ueben.js?v=270110"></script>
+<script src="lektionen.js?v=270110"></script>
+<script src="mix.js?v=270110"></script>
+<script src="neu.js?v=270110"></script>
 <script>zeige();</script>
 </body>
 </html>
