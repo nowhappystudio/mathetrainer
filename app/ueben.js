@@ -95,7 +95,8 @@ const D1=[[1,2],[1,4],[3,4],[1,5],[1,10]],D2=[...D1,[2,5],[3,5],[4,5],[3,10],[7,
 const dWahl=()=>{const [z,m]=eins(D1),k=km(z/m),b=BZ(z,m),hin=Math.random()<.5,w=dWeg(0,z,m),t=dTipp(z,m);
  const andere=misch2(D1.filter(x=>x[0]!==z||x[1]!==m)),f=hin?[km(z+m/(m<10?10:100)),km(andere[0][0]/andere[0][1])]:andere.slice(0,2).map(x=>BZ(...x));
  return {...q(hin?`Welche Kommazahl ist ${b}?`:`Welcher Bruch ist ${k}?`,hin?k:b,f,w)(),l:(hin?"h":"r")+b,s:"d-paare",weg:w,tipp:t};};
-const dPaare=n=>{if(n===1)return dWahl();const [z,m]=eins([D2,D3,D4,D5][n-2]),g=n===5?r(1,4):0;return (Math.random()<.55?inKomma:inBruch)("d-paare",g,z,m);};
+const dDrittel=()=>{const z=r(1,2),b=BZ(z,3),k=z===1?"0,333…":"0,666…",w=`${b} = ${k}`;return {...q(`Welcher Bruch ist ${k}?`,b,[BZ(3-z,3),eins(["[1/4]","[3/4]","[1/5]"])],w)(),l:"r"+b,s:"d-paare",weg:w,tipp:"Drittel hören nie auf. Es kommt immer wieder dieselbe Ziffer."};};
+const dPaare=n=>{if(n===1)return Math.random()<.15?dDrittel():dWahl();const [z,m]=eins([D2,D3,D4,D5][n-2]),g=n===5?r(1,4):0;return (Math.random()<.55?inKomma:inBruch)("d-paare",g,z,m);};
 const dNen=n=>n===1?eins([10,100]):n===2?eins([2,4,5,5]):n===3?eins([2,4,5,10]):n===4?eins([20,25,50]):eins([8,8,20,25,50]);
 const dZ=m=>{let z;do{z=r(1,m-1);}while(ggt(z,m)>1);return z;};
 const dBruch=n=>{const m=n===2&&Math.random()<.3?10:dNen(n);return inKomma("d-bruch",n===3||n===5?r(1,6):0,dZ(m),m);};

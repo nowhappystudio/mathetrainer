@@ -12,6 +12,7 @@ Ausgenommen: Schrift Now Happy, abgeleitet von Tektur (SIL Open Font License, si
 */
 /* Neue Einträge oben, mit nächster Nummer */
 const NEU=[
+ {nr:14,datum:"02.01.2027",punkte:["<b>Mal 0,1</b> ist jetzt noch besser erklärt: Du siehst mit dem Bruch, warum das Komma springt.","Bei den <b>wichtigen Paaren</b> kommen jetzt auch die Drittel vor."]},
  {nr:13,datum:"01.01.2027",punkte:["<b>Neue Jubelbilder:</b> Vektor, Zack, Prisma und Elli freuen sich jetzt auf vier verschiedene Arten.","Läuft es auf <b>Stufe 5</b> oder in der <b>Klassenarbeit</b> richtig gut, kommen deine beiden Begleiter zusammen.","Der <b>Mathe-Mix</b> ist ruhiger: Das Buchstabenrätsel ist weg."]},
  {nr:12,datum:"01.01.2027",punkte:["<b>Brüche zum Sehen:</b> Die Lektionen erklären jetzt fast alles mit Bildern.","Es heißt überall <b>Zähler</b> und <b>Nenner</b>. Was das ist, siehst du in Lektion 1."]},
  {nr:11,datum:"01.01.2027",punkte:["<b>Mehr zum Sehen:</b> Bei den Kommazahlen zeigen dir jetzt Bilder, wie das Komma springt.","Die <b>Themenauswahl</b> hat Nummern. So siehst du, welche Reihenfolge gut ist.","Die <b>Klassenarbeit</b> geht jetzt auch mit nur einem Thema."]},
